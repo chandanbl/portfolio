@@ -22,13 +22,56 @@ const stats = [
   { label: "JOURNEY", value: "2023 - 2027" }
 ];
 
+// Interactive floating ecosystem nodes with distinct floating paths & durations
 const techEcosystem = [
-  { name: "React.js", size: "w-24 h-24", color: "from-indigo-600/30 to-blue-600/30 border-indigo-400/50 text-indigo-300", pos: "top-4 left-6" },
-  { name: "Node.js", size: "w-22 h-22", color: "from-slate-700/50 to-slate-800/50 border-slate-600/60 text-emerald-300", pos: "top-10 right-10" },
-  { name: "Python", size: "w-24 h-24", color: "from-blue-600/30 to-indigo-700/30 border-blue-400/50 text-blue-300", pos: "bottom-8 left-12" },
-  { name: "PostgreSQL", size: "w-22 h-22", color: "from-indigo-900/40 to-slate-800/50 border-indigo-500/40 text-indigo-200", pos: "bottom-6 right-16" },
-  { name: "FastAPI", size: "w-20 h-20", color: "from-slate-800/60 to-indigo-900/40 border-slate-700 text-teal-300", pos: "top-1/2 left-1/3 -translate-y-1/2" },
-  { name: "Docker", size: "w-20 h-20", color: "from-slate-800/60 to-blue-900/40 border-slate-700 text-blue-300", pos: "top-1/3 right-1/4" }
+  { 
+    name: "React.js", 
+    size: "w-28 h-28", 
+    color: "from-cyan-500/20 to-blue-600/30 border-cyan-400/50 text-cyan-300 shadow-cyan-500/20", 
+    pos: "top-8 left-[8%]",
+    animate: { y: [0, -14, 0], x: [0, 8, 0] },
+    duration: 5.5
+  },
+  { 
+    name: "Node.js", 
+    size: "w-24 h-24", 
+    color: "from-emerald-500/20 to-green-600/30 border-emerald-400/50 text-emerald-300 shadow-emerald-500/20", 
+    pos: "top-10 right-[10%]",
+    animate: { y: [0, 16, 0], x: [0, -10, 0] },
+    duration: 6.2
+  },
+  { 
+    name: "Python", 
+    size: "w-26 h-26", 
+    color: "from-indigo-500/20 to-blue-700/30 border-indigo-400/50 text-indigo-300 shadow-indigo-500/20", 
+    pos: "bottom-10 left-[14%]",
+    animate: { y: [0, -18, 0], x: [0, 12, 0] },
+    duration: 7
+  },
+  { 
+    name: "PostgreSQL", 
+    size: "w-24 h-24", 
+    color: "from-sky-500/20 to-indigo-600/30 border-sky-400/50 text-sky-300 shadow-sky-500/20", 
+    pos: "bottom-8 right-[14%]",
+    animate: { y: [0, 15, 0], x: [0, -8, 0] },
+    duration: 5.8
+  },
+  { 
+    name: "FastAPI", 
+    size: "w-22 h-22", 
+    color: "from-teal-500/20 to-emerald-600/30 border-teal-400/50 text-teal-300 shadow-teal-500/20", 
+    pos: "top-1/2 left-[36%] -translate-y-1/2",
+    animate: { y: [-8, 12, -8], x: [-6, 6, -6] },
+    duration: 6.5
+  },
+  { 
+    name: "Docker", 
+    size: "w-22 h-22", 
+    color: "from-blue-600/20 to-indigo-600/30 border-blue-400/50 text-blue-300 shadow-blue-500/20", 
+    pos: "top-1/3 right-[34%]",
+    animate: { y: [12, -14, 12], x: [8, -8, 8] },
+    duration: 6
+  }
 ];
 
 const educationHistory = [
@@ -130,7 +173,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-x-hidden">
+      
       {/* Navigation Header */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -192,10 +236,10 @@ export default function App() {
               Computer Science Undergraduate
             </span>
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mt-4 mb-6">
-              Namaste, I'm <span className="text-indigo-400">Chandan B L</span>[cite: 1, 2]
+              Namaste, I'm <span className="text-indigo-400">Chandan B L</span>
             </h1>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-              Computer Science undergraduate with hands-on experience in full-stack development using React, Node.js, PostgreSQL, Docker, and AWS[cite: 1, 2]. Skilled in building web applications, RESTful APIs with strong problem-solving and data structures and algorithms knowledge[cite: 1, 2].
+              Computer Science undergraduate with hands-on experience in full-stack development using React, Node.js, PostgreSQL, Docker, and AWS. Skilled in building web applications, RESTful APIs with strong problem-solving and data structures and algorithms knowledge.
             </p>
 
             {/* Quick Badges */}
@@ -213,7 +257,7 @@ export default function App() {
               <a 
                 href="/resume.pdf" 
                 download 
-                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl shadow-lg transition"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl shadow-lg transition active:scale-95"
               >
                 <FileText size={18} /> Download Resume
               </a>
@@ -221,7 +265,7 @@ export default function App() {
                 href="https://github.com/chandanbl" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition"
+                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition active:scale-95"
                 aria-label="GitHub Profile"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -232,7 +276,7 @@ export default function App() {
                 href="https://linkedin.com/in/chandan-b-1-9a0b08353" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition"
+                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition active:scale-95"
                 aria-label="LinkedIn Profile"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -287,19 +331,19 @@ export default function App() {
                 </div>
                 <div>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h3 className="text-lg sm:text-xl font-bold text-white">{edu.institution}[cite: 1, 2]</h3>
+                    <h3 className="text-lg sm:text-xl font-bold text-white">{edu.institution}</h3>
                     <span className="px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">
                       {edu.status}
                     </span>
                   </div>
-                  <p className="text-indigo-300 text-sm font-medium mt-1">{edu.degree}[cite: 1, 2]</p>
-                  <p className="text-slate-400 text-xs mt-0.5">{edu.location} • {edu.period}[cite: 1, 2]</p>
+                  <p className="text-indigo-300 text-sm font-medium mt-1">{edu.degree}</p>
+                  <p className="text-slate-400 text-xs mt-0.5">{edu.location} • {edu.period}</p>
                   <p className="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed">{edu.details}</p>
                 </div>
               </div>
 
               <div className="px-5 py-2.5 bg-indigo-600/10 border border-indigo-500/30 rounded-xl text-indigo-300 font-bold text-sm whitespace-nowrap">
-                CGPA: {edu.cgpa}[cite: 1, 2]
+                CGPA: {edu.cgpa}
               </div>
             </div>
           ))}
@@ -323,7 +367,7 @@ export default function App() {
               <div className="flex flex-wrap gap-2">
                 {cat.skills.map((skill) => (
                   <span key={skill} className="text-xs font-medium px-3 py-1.5 bg-slate-800 text-slate-300 rounded-lg border border-slate-700/50">
-                    {skill}[cite: 1, 2]
+                    {skill}
                   </span>
                 ))}
               </div>
@@ -332,23 +376,41 @@ export default function App() {
         </div>
       </section>
 
-      {/* Technology Ecosystem Canvas */}
+      {/* Dynamic Animated Technology Ecosystem Canvas */}
       <section id="ecosystem" className="py-20 px-6 max-w-6xl mx-auto border-t border-slate-900 text-center">
         <div className="mb-10">
           <h2 className="text-3xl font-bold text-white">Technology Ecosystem</h2>
           <p className="text-slate-400 text-sm max-w-md mx-auto mt-2">
-            Integrated tools and stacks communicating together across the application lifecycle.
+            Interactive, interconnected technologies that collaborate together inside every project I build.
           </p>
         </div>
 
-        <div className="relative h-72 sm:h-80 w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293720_1px,transparent_1px),linear-gradient(to_bottom,#1f293720_1px,transparent_1px)] bg-[size:24px_24px]" />
+        <div className="relative h-80 sm:h-96 w-full bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden flex items-center justify-center shadow-2xl">
+          {/* Subtle Grid Backdrop */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#33415518_1px,transparent_1px),linear-gradient(to_bottom,#33415518_1px,transparent_1px)] bg-[size:28px_28px]" />
           
+          {/* Connecting Network Constellation SVG */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-slate-700/40" strokeWidth="1.5" strokeDasharray="4 4">
+            <line x1="15%" y1="20%" x2="40%" y2="50%" />
+            <line x1="85%" y1="22%" x2="65%" y2="35%" />
+            <line x1="20%" y1="80%" x2="40%" y2="50%" />
+            <line x1="80%" y1="80%" x2="65%" y2="35%" />
+            <line x1="40%" y1="50%" x2="65%" y2="35%" />
+          </svg>
+
+          {/* Floating Animated Tech Bubbles */}
           {techEcosystem.map((tech, idx) => (
             <motion.div
               key={idx}
-              whileHover={{ scale: 1.15 }}
-              className={`absolute ${tech.pos} ${tech.size} rounded-full bg-gradient-to-br ${tech.color} border backdrop-blur-md flex items-center justify-center font-bold text-xs shadow-lg cursor-pointer transition-transform`}
+              animate={tech.animate}
+              transition={{
+                duration: tech.duration,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut"
+              }}
+              whileHover={{ scale: 1.25, zIndex: 30 }}
+              className={`absolute ${tech.pos} ${tech.size} rounded-full bg-gradient-to-br ${tech.color} border backdrop-blur-md flex items-center justify-center font-bold text-xs sm:text-sm shadow-xl cursor-pointer select-none transition-shadow`}
             >
               {tech.name}
             </motion.div>
@@ -380,14 +442,14 @@ export default function App() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-3">{proj.title}[cite: 1, 2]</h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">{proj.description}[cite: 1, 2]</p>
+                <h3 className="text-xl font-bold text-white mb-3">{proj.title}</h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">{proj.description}</p>
                 
                 <ul className="space-y-2 mb-6">
                   {proj.bullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="text-xs text-slate-300 flex items-start gap-2 leading-relaxed">
                       <span className="text-indigo-400 mt-0.5">•</span>
-                      <span>{bullet}[cite: 1, 2]</span>
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -397,7 +459,7 @@ export default function App() {
                 <div className="flex flex-wrap gap-1.5 mb-6 pt-3 border-t border-slate-800/80">
                   {proj.tags.map((tag) => (
                     <span key={tag} className="text-[11px] px-2.5 py-1 bg-slate-800 text-indigo-300 rounded-md">
-                      {tag}[cite: 1, 2]
+                      {tag}
                     </span>
                   ))}
                 </div>
@@ -435,12 +497,12 @@ export default function App() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <h4 className="font-bold text-white text-base">{item.title}[cite: 1, 2]</h4>
+                    <h4 className="font-bold text-white text-base">{item.title}</h4>
                   </div>
                   <span className="text-[10px] font-semibold px-2 py-0.5 bg-slate-800 text-indigo-300 rounded-full border border-slate-700/60 inline-block mb-2">
                     {item.tag}
                   </span>
-                  <p className="text-slate-400 text-xs leading-relaxed">{item.detail}[cite: 1, 2]</p>
+                  <p className="text-slate-400 text-xs leading-relaxed">{item.detail}</p>
                 </div>
               </div>
             </div>
@@ -453,26 +515,26 @@ export default function App() {
         <div className="max-w-2xl mx-auto">
           <h2 className="text-3xl font-bold text-white mb-4">Let's Get in Touch</h2>
           <p className="text-slate-400 mb-8 text-sm leading-relaxed">
-            Open to Full Stack Development, Cloud Computing, and Software Engineering opportunities[cite: 1, 2].
+            Open to Full Stack Development, Cloud Computing, and Software Engineering opportunities.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 text-sm mb-10">
             <a 
               href="mailto:chandanlokeshnayaka@gmail.com" 
-              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition active:scale-95"
             >
-              <Mail size={16} className="text-indigo-400" /> chandanlokeshnayaka@gmail.com[cite: 1, 2]
+              <Mail size={16} className="text-indigo-400" /> chandanlokeshnayaka@gmail.com
             </a>
             <a 
               href="tel:+919019207061" 
-              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition active:scale-95"
             >
-              <Phone size={16} className="text-indigo-400" /> +91 9019207061[cite: 1, 2]
+              <Phone size={16} className="text-indigo-400" /> +91 9019207061
             </a>
           </div>
 
           <p className="text-[11px] text-slate-500">
-            Designed & Developed by Chandan B L • Built with React & Tailwind CSS[cite: 1, 2]
+            Designed & Developed by Chandan B L • Built with React & Tailwind CSS
           </p>
         </div>
       </section>
