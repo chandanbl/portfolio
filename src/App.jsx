@@ -236,7 +236,7 @@ export default function App() {
               Computer Science Undergraduate
             </span>
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mt-4 mb-6">
-              Namaste, I'm <span className="text-indigo-400">Chandan B L</span>
+              Hello, I'm <span className="text-indigo-400">Chandan B L</span>
             </h1>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
               Computer Science undergraduate with hands-on experience in full-stack development using React, Node.js, PostgreSQL, Docker, and AWS. Skilled in building web applications, RESTful APIs with strong problem-solving and data structures and algorithms knowledge.
