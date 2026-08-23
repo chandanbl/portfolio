@@ -1,122 +1,281 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Mail } from 'lucide-react';
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  Phone, 
+  FileText, 
+  ExternalLink, 
+  GraduationCap, 
+  Award, 
+  Code, 
+  Database, 
+  Cpu, 
+  Terminal 
+} from 'lucide-react';
 
 const projects = [
   {
-    id: 1,
-    title: "Real-time Trading & Market Tracker",
-    description: "Interactive analytics dashboard tracking equity data and market positions with live updates.",
-    tags: ["React", "Tailwind CSS", "WebSockets"],
-    link: "https://github.com",
+    title: "Stock Market Prediction System",
+    tags: ["Python", "Machine Learning", "Pandas", "NumPy", "Scikit-learn", "React.js", "FastAPI"],
+    description: "Built a machine learning application to predict stock price trends using historical financial data. Evaluated model performance using RMSE, MAE, and R² metrics with an interactive React dashboard for visualization.",
+    github: "https://github.com/chandanbl"
   },
   {
-    id: 2,
-    title: "AI Smart Assistant",
-    description: "Cloud-powered conversational AI tool built with modern full-stack APIs.",
-    tags: ["React", "FastAPI", "OpenAI"],
-    link: "https://github.com",
+    title: "AI-Assisted Mental Health Monitoring System",
+    tags: ["Python", "FastAPI", "React.js", "Node.js", "Hugging Face", "NLP"],
+    description: "Integrated transformer-based NLP models for emotion detection, sentiment analysis, and adaptive questionnaire generation with an interactive clinical insights dashboard.",
+    github: "https://github.com/chandanbl"
   },
+  {
+    title: "Airline Management System",
+    tags: ["Java", "MySQL", "JDBC", "Swing", "OOP"],
+    description: "Comprehensive reservation platform for flight bookings, seat reservations, user authentication, and passenger management using object-oriented architecture and JDBC.",
+    github: "https://github.com/chandanbl"
+  }
+];
+
+const skillCategories = [
+  {
+    title: "Languages & Frameworks",
+    icon: <Code size={20} className="text-indigo-400" />,
+    skills: ["JavaScript", "Python", "Java", "C / C++", "React.js", "Node.js", "Express.js", "FastAPI", "Django"]
+  },
+  {
+    title: "Databases & Cloud",
+    icon: <Database size={20} className="text-indigo-400" />,
+    skills: ["PostgreSQL", "MySQL", "SQLite", "AWS", "Docker"]
+  },
+  {
+    title: "Developer Tools & CI/CD",
+    icon: <Terminal size={20} className="text-indigo-400" />,
+    skills: ["Git", "GitHub", "VS Code", "Docker", "Jenkins", "Postman"]
+  },
+  {
+    title: "Coursework & Foundations",
+    icon: <Cpu size={20} className="text-indigo-400" />,
+    skills: ["Data Structures & Algorithms", "DBMS", "Operating Systems", "Computer Networks", "Machine Learning", "Cloud Computing"]
+  }
 ];
 
 export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
-      {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="text-xl font-bold tracking-tight text-white">Portfolio.</span>
-          <div className="flex gap-6 text-sm font-medium text-slate-300">
+          <span className="text-xl font-bold tracking-tight text-white">Chandan B L</span>
+          <div className="flex items-center gap-6 text-sm font-medium text-slate-300">
             <a href="#about" className="hover:text-indigo-400 transition">About</a>
+            <a href="#skills" className="hover:text-indigo-400 transition">Skills</a>
             <a href="#projects" className="hover:text-indigo-400 transition">Projects</a>
+            <a href="#achievements" className="hover:text-indigo-400 transition">Achievements</a>
             <a href="#contact" className="hover:text-indigo-400 transition">Contact</a>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section id="about" className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl"
-        >
-          <span className="text-indigo-400 font-semibold tracking-wide uppercase text-sm mb-3 block">
-            Software Developer
-          </span>
-          <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
-            Building intuitive digital experiences.
-          </h1>
-          <p className="text-lg text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
-            Focused on building responsive, high-performance web applications with clean code and modern interactivity.
-          </p>
-          <div className="flex justify-center gap-4">
-            <a 
-              href="#projects" 
-              className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition"
-            >
-              View Work
-            </a>
-            <a 
-              href="#contact" 
-              className="px-6 py-3 border border-slate-800 hover:border-slate-700 bg-slate-900/50 text-slate-200 font-medium rounded-lg transition"
-            >
-              Contact Me
-            </a>
-          </div>
-        </motion.div>
+      {/* Hero / About */}
+      <section id="about" className="min-h-screen flex flex-col justify-center max-w-6xl mx-auto px-6 pt-24 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-8"
+          >
+            <span className="px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold uppercase tracking-wider border border-indigo-500/20">
+              Computer Science Engineer
+            </span>
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mt-4 mb-6">
+              Hi, I'm <span className="text-indigo-400">Chandan B L</span>
+            </h1>
+            <p className="text-slate-300 text-lg leading-relaxed mb-6">
+              Computer Science undergraduate with hands-on experience in full-stack development using React, Node.js, PostgreSQL, Docker, and AWS. Skilled in building scalable web applications, RESTful APIs, and machine learning models with strong problem-solving and algorithmic foundations.
+            </p>
+
+            <div className="flex flex-wrap gap-4 items-center">
+              <a 
+                href="/resume.pdf" 
+                download 
+                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl shadow-lg transition"
+              >
+                <FileText size={18} /> Download Resume
+              </a>
+              <a 
+                href="https://github.com/chandanbl" 
+                target="_blank" 
+                rel="noreferrer"
+                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition"
+              >
+                <Github size={20} />
+              </a>
+              <a 
+                href="https://linkedin.com/in/chandan-b-1-9a0b08353" 
+                target="_blank" 
+                rel="noreferrer"
+                className="p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl transition"
+              >
+                <Linkedin size={20} />
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-4 flex justify-center"
+          >
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border-2 border-indigo-500/30 shadow-2xl">
+              <img 
+                src="/profile.jpeg" 
+                alt="Chandan B L" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="py-24 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-white mb-12 text-center">Featured Projects</h2>
+      {/* Education & Overview Card */}
+      <section className="py-12 bg-slate-900/40 border-y border-slate-800/80 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div className="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl border border-indigo-500/20">
+              <GraduationCap size={28} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-white">Dayananda Sagar Academy Of Technology And Management</h3>
+              <p className="text-slate-400 text-sm">Bachelor of Engineering in Computer Science & Engineering (2023 - 2027)</p>
+            </div>
+          </div>
+          <div className="px-5 py-2.5 bg-indigo-600/10 border border-indigo-500/30 rounded-xl text-indigo-300 font-semibold text-sm">
+            CGPA: 8.69 / 10
+          </div>
+        </div>
+      </section>
+
+      {/* Technical Skills */}
+      <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl font-bold text-white">Technical Skills & Expertise</h2>
+          <p className="text-slate-400 mt-2">Tools, technologies, and foundational computer science disciplines</p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((item) => (
-            <motion.div 
-              key={item.id}
-              whileHover={{ y: -6 }}
-              className="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm mb-6 leading-relaxed">{item.description}</p>
+          {skillCategories.map((cat, idx) => (
+            <div key={idx} className="p-6 bg-slate-900 border border-slate-800 rounded-2xl">
+              <div className="flex items-center gap-3 mb-5">
+                {cat.icon}
+                <h3 className="font-semibold text-lg text-white">{cat.title}</h3>
               </div>
-              <div>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="text-xs px-2.5 py-1 bg-slate-800 text-indigo-300 rounded-md">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a 
-                  href={item.link} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-400 hover:text-indigo-300"
-                >
-                  <ExternalLink size={16} /> View Code
-                </a>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <span key={skill} className="text-xs font-medium px-3 py-1.5 bg-slate-800 text-slate-300 rounded-lg border border-slate-700/50">
+                    {skill}
+                  </span>
+                ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
 
+      {/* Projects */}
+      <section id="projects" className="py-24 px-6 bg-slate-900/30 border-t border-slate-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-white">Featured Projects</h2>
+            <p className="text-slate-400 mt-2">Real-world applications across Machine Learning, Full-Stack, and Java Systems</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {projects.map((proj, idx) => (
+              <motion.div 
+                key={idx} 
+                whileHover={{ y: -6 }}
+                className="p-6 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-3">{proj.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-6">{proj.description}</p>
+                </div>
+                <div>
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {proj.tags.map(tag => (
+                      <span key={tag} className="text-[11px] px-2.5 py-1 bg-slate-800 text-indigo-300 rounded-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a 
+                    href={proj.github} 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition"
+                  >
+                    <Github size={16} /> View on GitHub
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Achievements & Activities */}
+      <section id="achievements" className="py-24 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl font-bold text-white">Achievements & Activities</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl flex items-start gap-4">
+            <div className="p-3 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
+              <Award size={24} />
+            </div>
+            <div>
+              <h4 className="font-semibold text-white">Hackathon Organizer</h4>
+              <p className="text-slate-400 text-sm mt-1">Organized 2 college-level hackathons with 100+ student participants across multiple colleges.</p>
+            </div>
+          </div>
+
+          <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl flex items-start gap-4">
+            <div className="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl border border-indigo-500/20">
+              <Code size={24} />
+            </div>
+            <div>
+              <h4 className="font-semibold text-white">Computer Society of India</h4>
+              <p className="text-slate-400 text-sm mt-1">Active member contributing to technical events and developer workshops.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="py-24 px-6 text-center border-t border-slate-900">
-        <div className="max-w-xl mx-auto">
-          <h2 className="text-3xl font-bold text-white mb-4">Let's Connect</h2>
+      <section id="contact" className="py-24 px-6 border-t border-slate-900 bg-slate-950 text-center">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-4">Let's Get in Touch</h2>
           <p className="text-slate-400 mb-8 text-sm">
-            Have a project in mind or want to collaborate? Feel free to reach out.
+            I'm always open to discussing new opportunities, full-stack projects, and tech collaborations.
           </p>
-          <a 
-            href="mailto:your-email@example.com" 
-            className="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition"
-          >
-            <Mail size={18} /> Say Hello
-          </a>
+
+          <div className="flex flex-wrap justify-center gap-6 text-sm">
+            <a 
+              href="mailto:chandanlokeshnayaka@gmail.com" 
+              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition"
+            >
+              <Mail size={16} className="text-indigo-400" /> chandanlokeshnayaka@gmail.com
+            </a>
+            <a 
+              href="tel:+919019207061" 
+              className="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-slate-200 transition"
+            >
+              <Phone size={16} className="text-indigo-400" /> +91 9019207061
+            </a>
+          </div>
         </div>
       </section>
     </div>
